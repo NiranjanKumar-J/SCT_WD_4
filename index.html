@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskMaster Pro</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  
+  <div class="background-overlay"></div>
+
+  <div class="app-container">
+    <header>
+      <div class="header-top">
+        <h1>✨ Task Master</h1>
+        <button id="theme-toggle" onclick="toggleTheme()">
+          <span class="material-icons" id="theme-icon">dark_mode</span>
+        </button>
+      </div>
+      <p id="date-display"></p>
+    </header>
+
+    <nav id="list-selector">
+      <button class="nav-btn active" onclick="switchList('Work')">Work</button>
+      <button class="nav-btn" onclick="switchList('Personal')">Personal</button>
+      <button class="nav-btn" onclick="switchList('Others')">Others</button>
+    </nav>
+
+    <section id="task-form">
+      <div class="input-group">
+        <input type="text" id="task-input" placeholder="What needs to be done?">
+        <input type="datetime-local" id="task-date">
+      </div>
+      <button class="add-btn" onclick="addTask()">
+        <span class="material-icons">add</span>
+      </button>
+    </section>
+
+    <main>
+      <div class="list-header">
+        <h2 id="current-list-title">Work</h2>
+        <span id="task-count">0 Tasks</span>
+      </div>
+      
+      <ul id="task-list"></ul>
+      
+      <div id="empty-state" class="hidden">
+        <span class="material-icons" style="font-size: 48px; color: #ccc;">playlist_add_check</span>
+        <p>No tasks yet! Add one above.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
